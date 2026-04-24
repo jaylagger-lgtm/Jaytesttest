@@ -1,0 +1,351 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAYJAW | Music Marketing & Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --text: #f3f4f6;
+            --accent: #ff3e00;
+            --card-bg: #111;
+            --border: #f3f4f6;
+            --section-invert-bg: #ffffff;
+            --section-invert-text: #000000;
+        }
+
+        [data-theme="light"] {
+            --bg: #f3f4f6;
+            --text: #0a0a0a;
+            --accent: #ff3e00;
+            --card-bg: #ffffff;
+            --border: #0a0a0a;
+            --section-invert-bg: #0a0a0a;
+            --section-invert-text: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Space Grotesk', sans-serif;
+            transition: background-color 0.4s steps(4), color 0.4s steps(4);
+            overflow-x: hidden;
+        }
+
+        .heavy-font {
+            font-family: 'Archivo Black', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+
+        /* Theme Toggle Styling */
+        .theme-toggle {
+            cursor: pointer;
+            border: 3px solid var(--text);
+            background: var(--bg);
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s transform;
+            z-index: 100;
+        }
+        
+        .theme-toggle:hover {
+            background: var(--accent);
+            color: black;
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px var(--text);
+        }
+
+        .theme-toggle:active {
+            transform: translate(0, 0);
+            box-shadow: 0px 0px 0px var(--text);
+        }
+
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            background: var(--accent);
+            color: black;
+            padding: 10px 0;
+            font-weight: bold;
+            border-top: 4px solid black;
+            border-bottom: 4px solid black;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50%, 0); }
+        }
+
+        .project-card {
+            border: 3px solid var(--border);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            background: var(--card-bg);
+            color: var(--text);
+        }
+
+        .project-card:hover {
+            transform: translate(-8px, -8px);
+            box-shadow: 8px 8px 0px var(--accent);
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .glitch-box {
+            border: 1px solid rgba(128,128,128,0.3);
+            padding: 2rem;
+            position: relative;
+        }
+
+        .glitch-box::before {
+            content: "STRATEGY";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--accent);
+            color: black;
+            padding: 0 10px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .big-name {
+            font-size: clamp(5rem, 20vw, 15rem);
+            line-height: 0.85;
+            color: transparent;
+            -webkit-text-stroke: 2px var(--text);
+            transition: all 0.3s ease;
+        }
+
+        .big-name:hover {
+            color: var(--text);
+            -webkit-text-stroke: 2px var(--accent);
+        }
+
+        .invert-section {
+            background-color: var(--section-invert-bg);
+            color: var(--section-invert-text);
+            transition: background-color 0.4s steps(4), color 0.4s steps(4);
+        }
+
+        .invert-section .project-card {
+            border-color: var(--section-invert-text);
+            background-color: var(--section-invert-bg);
+            color: var(--section-invert-text);
+        }
+
+        .btn-main {
+            background: var(--section-invert-text);
+            color: var(--section-invert-bg);
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); }
+    </style>
+</head>
+<body class="antialiased" data-theme="dark">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 p-6 flex justify-between items-center bg-transparent">
+        <div class="text-2xl heavy-font mix-blend-difference" style="color: var(--text)">JJ</div>
+        <div class="flex items-center space-x-6 md:space-x-12">
+            <div class="space-x-8 hidden md:flex uppercase text-sm tracking-widest font-bold">
+                <a href="#work" class="nav-link">Work</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            
+            <!-- Theme Toggle Button -->
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+                <!-- Moon Icon (Dark Mode) -->
+                <svg id="moonIcon" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                </svg>
+                <!-- Sun Icon (Light Mode) -->
+                <svg id="sunIcon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="min-h-screen flex flex-col justify-center items-center pt-20 px-4">
+        <div class="container mx-auto relative">
+            <p class="text-xl md:text-2xl mb-4 ml-2 text-orange-600 font-bold tracking-tighter">MUSIC MARKETER / STRATEGIST</p>
+            <h1 class="heavy-font big-name text-center md:text-left">
+                JAYJAW
+            </h1>
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-end">
+                <p class="text-xl md:text-3xl max-w-xl leading-tight">
+                    Bridging the gap between <span class="bg-orange-600 text-white px-2">sonic art</span> and digital dominance. 
+                    Calculated noise for the modern era.
+                </p>
+                <div class="flex justify-end space-x-4">
+                    <div class="w-32 h-32 border-2 border-current rounded-full flex items-center justify-center rotate-12 hover:rotate-0 transition-transform cursor-pointer">
+                        <span class="text-xs text-center font-bold uppercase">Scroll<br>for work</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Marquee -->
+    <div class="marquee mt-12">
+        <div class="marquee-content heavy-font text-4xl">
+            DIGITAL STRATEGY • SOCIAL LISTENING • SEO OPTIMIZATION • ARTIST BRANDING • DATA ANALYSIS • CONTENT CURATION • DIGITAL STRATEGY • SOCIAL LISTENING • SEO OPTIMIZATION • ARTIST BRANDING • DATA ANALYSIS • CONTENT CURATION •
+        </div>
+    </div>
+
+    <!-- Projects Section -->
+    <section id="work" class="py-32 px-4 invert-section">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20">
+                <h2 class="heavy-font text-6xl md:text-8xl">SELECTED<br>PROJECTS</h2>
+                <p class="text-sm font-bold opacity-50 mb-4 md:mb-0 uppercase tracking-widest">[ 2023 - 2024 ]</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Project 1 -->
+                <div class="project-card p-8 flex flex-col h-full">
+                    <span class="text-xs font-bold mb-4">01 // CAMPAIGNS</span>
+                    <h3 class="heavy-font text-3xl mb-6">Digital Marketing Strategy</h3>
+                    <p class="mb-8 flex-grow">Full-stack launch strategy for indie record labels. Specialized in viral funneling and fan conversion metrics.</p>
+                    <button class="btn-main py-3 font-bold hover:bg-orange-600 hover:text-white transition-colors uppercase">View Case</button>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card p-8 flex flex-col h-full">
+                    <span class="text-xs font-bold mb-4">02 // INSIGHTS</span>
+                    <h3 class="heavy-font text-3xl mb-6">Social Listening</h3>
+                    <p class="mb-8 flex-grow">Trend forecasting using AI-driven sentiment analysis. Identifying the next big sound before it hits the charts.</p>
+                    <button class="btn-main py-3 font-bold hover:bg-orange-600 hover:text-white transition-colors uppercase">View Case</button>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card p-8 flex flex-col h-full">
+                    <span class="text-xs font-bold mb-4">03 // VISIBILITY</span>
+                    <h3 class="heavy-font text-3xl mb-6">SEO for Music</h3>
+                    <p class="mb-8 flex-grow">Optimizing artist discoverability across Google and YouTube. DOMination through long-tail keywords and metadata.</p>
+                    <button class="btn-main py-3 font-bold hover:bg-orange-600 hover:text-white transition-colors uppercase">View Case</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-4 border-t border-white/10">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-20">
+            <div>
+                <h2 class="heavy-font text-5xl mb-8">THE METHOD</h2>
+                <div class="glitch-box">
+                    <p class="text-xl leading-relaxed opacity-80">
+                        I treat marketing like production. Layering data, fine-tuning the message, and making sure the final mix hits hard across all platforms. Based in the digital underground, working globally.
+                    </p>
+                </div>
+                
+                <div class="mt-12 flex space-x-12">
+                    <div>
+                        <h4 class="font-bold text-orange-600 mb-2">EMAIL</h4>
+                        <p class="text-lg">hello@jayjaw.com</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-orange-600 mb-2">SOCIALS</h4>
+                        <p class="text-lg">@jayjaw_strat</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col justify-center">
+                <div class="border-l-4 border-orange-600 pl-8">
+                    <p class="text-4xl heavy-font italic mb-4">"Not just a plan. An anthem."</p>
+                    <p class="uppercase text-sm tracking-widest font-bold opacity-60">— Jayjaw philosophy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="p-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-xs opacity-40">
+        <p>© 2024 JAYJAW CREATIVE CO.</p>
+        <div class="flex space-x-6 mt-4 md:mt-0">
+            <a href="#" class="hover:text-white">PRIVACY</a>
+            <a href="#" class="hover:text-white">TERMS</a>
+            <a href="#" class="hover:text-white">BACK TO TOP ↑</a>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        const body = document.body;
+
+        // Theme Toggle Logic
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                body.setAttribute('data-theme', 'light');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        });
+
+        // Scroll reveal logic
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.style.opacity = "0";
+            card.style.transform = "translateY(20px)";
+            card.style.transition = "all 0.6s ease-out";
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
+
+```
